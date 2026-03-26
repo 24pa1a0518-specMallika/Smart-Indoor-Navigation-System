@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vishnu Institute of Technology - Smart Navigation</title>
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Google Fonts for Modern UI -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Controls -->
+        <aside class="sidebar">
+            <div class="header">
+                <h1>VIT Navigation</h1>
+                <p>Smart Campus Guide</p>
+                <div id="user-profile" class="user-profile hidden">
+                    <span id="user-display-name">User</span>
+                    <button id="logout-btn" class="btn text-btn small-btn">Logout</button>
+                </div>
+            </div>
+            
+            <div class="controls-card">
+                <div class="input-group">
+                    <label for="start-node">Start Location</label>
+                    <div style="display: flex; gap: 8px;">
+                        <select id="start-node" style="flex: 1;">
+                            <option value="main_gate">Main Gate</option>
+                            <option value="admin">Admin Block</option>
+                            <option value="library">Library</option>
+                            <option value="cse">CSE Department</option>
+                            <option value="ece">ECE Department</option>
+                            <option value="canteen">Canteen</option>
+                        </select>
+                        <button id="use-location-btn" class="btn secondary-btn" style="width: auto; padding: 0 16px; font-size: 20px;" title="Use My GPS Location">📍</button>
+                    </div>
+                    <small>Auto-detects via QR Code (?start=node) or GPS Location</small>
+                </div>
+                
+                <div class="input-group">
+                    <label for="end-node">Destination</label>
+                    <select id="end-node">
+                        <option value="admin">Admin Block</option>
+                        <option value="library">Library</option>
+                        <option value="cse">CSE Department</option>
+                        <option value="ece">ECE Department</option>
+                        <option value="canteen">Canteen</option>
+                        <option value="main_gate">Main Gate</option>
+                    </select>
+                </div>
+                
+                <button id="find-path-btn" class="btn primary-btn">Find Route</button>
+                <div class="simulation-controls hidden" id="simulation-controls">
+                    <button id="start-sim-btn" class="btn secondary-btn">Start Navigation</button>
+                    <button id="stop-sim-btn" class="btn danger-btn hidden">Stop Simulation</button>
+                </div>
+            </div>
+            
+            <div class="navigation-panel hidden" id="nav-panel">
+                <h3>Directions</h3>
+                <div class="instruction-box">
+                    <div id="instruction-icon">⬆️</div>
+                    <div class="current-instruction" id="current-instruction">
+                        <!-- Turn by turn comes here -->
+                    </div>
+                </div>
+                <div class="upcoming-alert hidden" id="wrong-way-alert">
+                    ⚠️ Wrong Direction! Please turn back.
+                </div>
+            </div>
+            
+            <div class="footer-info">
+                <p>Features Voice Guidance & Live Tracking</p>
+                <button id="toggle-voice-btn" class="btn text-btn">🔊 Voice: ON</button>
+            </div>
+        </aside>
+
+        <!-- Map Area -->
+        <main class="map-area">
+            <div id="map"></div>
+            <!-- Marker for Simulation will be injected by Leaflet -->
+        </main>
+    <!-- Authentication Overlay -->
+    <div id="auth-overlay" class="auth-overlay">
+        <div class="auth-card">
+            <div class="auth-tabs">
+                <button id="tab-login" class="auth-tab active">Login</button>
+                <button id="tab-signup" class="auth-tab">Sign Up</button>
+            </div>
+            
+            <!-- Login Form -->
+            <form id="login-form" class="auth-form">
+                <h2>Welcome Back</h2>
+                <div class="input-group">
+                    <label for="login-email">Email</label>
+                    <input type="email" id="login-email" placeholder="Enter your email" required>
+                </div>
+                <div class="input-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="btn primary-btn">Login</button>
+            </form>
+
+            <!-- Signup Form -->
+            <form id="signup-form" class="auth-form hidden">
+                <h2>Create Account</h2>
+                <div class="input-group">
+                    <label for="signup-name">Full Name</label>
+                    <input type="text" id="signup-name" placeholder="Enter your name" required>
+                </div>
+                <div class="input-group">
+                    <label for="signup-email">Email</label>
+                    <input type="email" id="signup-email" placeholder="Enter your email" required>
+                </div>
+                <div class="input-group">
+                    <label for="signup-password">Password</label>
+                    <input type="password" id="signup-password" placeholder="Create a password" required>
+                </div>
+                <button type="submit" class="btn primary-btn">Sign Up</button>
+            </form>
+            <p id="auth-error" class="error-text hidden"></p>
+        </div>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <!-- App Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
